@@ -1,53 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAXIVO - 3D Racing</title>
-    <link rel="stylesheet" href="style.css">
 
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-        }
-    }
-    </script>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RAXIVO - Race Together</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <div class="background">
+    <header>
+      <h1>RAXIVO<span>.</span></h1>
+      <p>RACE. RUN. RULE.</p>
+    </header>
 
-    <div id="loading">RAXIVO</div>
+    <main>
+      <section id="home" class="panel">
+        <h2>جاهز للسباق؟ 🏎️</h2>
+        <p>العب مع صاحبك في غرفة خاصة</p>
+        <input id="playerName" maxlength="16" placeholder="اكتب اسمك">
+        <button id="createBtn">إنشاء غرفة جديدة</button>
+        <div class="separator">أو</div>
+        <input id="roomCode" maxlength="5" placeholder="اكتب كود الغرفة">
+        <button id="joinBtn" class="secondary">دخول الغرفة</button>
+        <p id="homeMessage" class="message"></p>
+      </section>
 
-    <div id="hud">
-        <div class="logo">RAXIVO<span>™</span></div>
+      <section id="lobby" class="panel hidden">
+        <h2>غرفة الانتظار</h2>
+        <p>كود الغرفة:</p>
 
-        <div class="stats">
-            <div class="stat">
-                <small>SPEED</small>
-                <strong id="speed">0</strong>
-                <small>KM/H</small>
-            </div>
-
-            <div class="stat">
-                <small>DISTANCE</small>
-                <strong id="distance">0</strong>
-                <small>METERS</small>
-            </div>
+        <div class="code-box">
+          <strong id="displayCode">-----</strong>
+          <button id="copyBtn">نسخ</button>
         </div>
-    </div>
 
-    <div id="message">
-        <h1>RACE STARTED!</h1>
-        <p>GOOD LUCK RACER</p>
-    </div>
+        <h3>اللاعبون</h3>
+        <div id="players"></div>
 
-    <div id="controls">
-        <button id="left">◀</button>
-        <button id="right">▶</button>
-        <button id="brake">▼</button>
-        <button id="gas">▲</button>
-    </div>
+        <div class="chat">
+          <h3>💬 الشات</h3>
+          <div id="messages"></div>
+          <div class="chat-input">
+            <input id="chatInput" maxlength="200" placeholder="اكتب رسالة...">
+            <button id="sendBtn">إرسال</button>
+          </div>
+        </div>
 
-    <script type="module" src="script.js"></script>
+        <button id="startBtn" class="start" disabled>في انتظار اللاعب الثاني</button>
+        <button id="leaveBtn" class="secondary">مغادرة الغرفة</button>
+        <p id="lobbyMessage" class="message"></p>
+      </section>
+
+      <section id="race" class="hidden race-screen">
+        <div class="race-hud">
+          <h2>RAXIVO RACE</h2>
+          <div id="raceStatus">🏁 السباق بدأ!</div>
+          <p class="desktop-hint">التحكم: الأسهم أو WASD</p>
+          <p class="mobile-hint">اسحب العصاية للتحكم في العربية</p>
+          <button id="backBtn">العودة للغرفة</button>
+        </div>
+
+        <div id="game"></div>
+
+        <div id="joystick" class="joystick">
+          <div class="joystick-base">
+            <div id="joystickKnob" class="joystick-knob"></div>
+          </div>
+          <span class="joystick-label">تحكم</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>RAXIVO © 2026</footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/script.js"></script>
 </body>
 </html>
